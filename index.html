@@ -12,14 +12,9 @@
 #budget::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;border-radius:50%;width:28px;height:28px;background:var(--orange);border:4px solid white;box-shadow:0 2px 6px #0005}
 #budget::-moz-range-thumb{border-radius:50%;width:21px;height:21px;background:var(--orange);border:4px solid white}
 .limits{font-size:.84rem;color:#c4c9cc}
-.value-panel fieldset{margin:21px 0 0;border:none;padding:0;min-width:0}
-.value-panel legend{padding:0;font-size:.95rem;font-weight:600}
-.ratios{display:flex;gap:9px;margin-top:10px}.ratios label{flex:1;cursor:pointer;position:relative}
-.ratios input{position:absolute;opacity:0;width:1px;height:1px}.ratios span{display:grid;place-items:center;min-height:44px;font-weight:750;border:1px solid #676d70;border-radius:8px}
-.ratios input:checked+span{color:#ffaf58;background:#36291e;border-color:var(--orange)}.ratios input:focus-visible+span{outline:2px solid white;outline-offset:3px}
 .value-result{border-top:1px solid #45494c;margin-top:24px;padding-top:22px;font-weight:600;line-height:1.35}
 .value-result output{display:block;color:var(--orange);font-weight:800;letter-spacing:-.05em;font-size:clamp(2.75rem,4.8vw,4.1rem);line-height:1.18;margin:5px 0 10px}
-#math-note{color:#d1d5d7;font-size:.9rem;line-height:1.5}.value-panel .btn{width:100%;margin-top:22px}
+#math-note{color:#d1d5d7;font-size:.75rem;line-height:1.5}.value-panel .btn{width:100%;margin-top:22px}
 @media(max-width:850px){.value-grid{grid-template-columns:1fr;gap:26px}.value-intro{gap:14px}.value-intro p{max-width:none}.value-intro .btn{display:none}.value-intro p+p{display:none}.hero h1{font-size:clamp(2rem,10vw,3.8rem)}}
 @media(min-width:721px) and (max-width:850px){.hero h1{font-size:4.7vw}}
 @media(max-width:420px){.budget-row{font-size:.9rem}.value-panel{padding:20px}.hero-actions .btn{font-size:.88rem}}
@@ -38,15 +33,9 @@
 <div class="budget-row"><label for="budget">Budget dei lavori</label><output id="cost" for="budget">5.000 €</output></div>
 <input type="range" min="3000" max="20000" step="500" value="5000" id="budget">
 <div class="limits"><span>3.000 €</span><span>20.000 €</span></div>
-<fieldset><legend>Ipotesi di aumento rispetto alla spesa</legend>
-<div class="ratios">
-<label><input type="radio" name="ratio" value="1"><span>1×</span></label>
-<label><input type="radio" name="ratio" value="2"><span>2×</span></label>
-<label><input type="radio" name="ratio" value="3" checked><span>3×</span></label>
-</div></fieldset>
 <div class="value-result">Aumento ipotetico del valore della casa
 <output id="gain" for="budget" aria-live="polite">+15.000 €</output></div>
-<p id="math-note">L’esempio moltiplica il budget per 3. Non è una stima immobiliare né un rendimento garantito. Il valore reale dipende da zona, condizioni della casa e mercato.</p>
+<p id="math-note">Non è una stima immobiliare né un rendimento garantito. Il valore reale dipende da zona, condizioni della casa e mercato.</p>
 <a id="quote-budget" class="btn" href="https://wa.me/393534047359">Parliamone su WhatsApp</a>
 </div></div></section>
 <script>
@@ -54,12 +43,11 @@
 const slider=document.getElementById('budget');
 const money=n=>new Intl.NumberFormat('it-IT',{useGrouping:true}).format(n)+' €';
 function updateValue(){
-const budget=slider.valueAsNumber, factor=Number(document.querySelector('input[name="ratio"]:checked').value);
+const budget=slider.valueAsNumber;
 slider.style.setProperty('--pos',((budget-3000)/17000*100)+'%');
 slider.setAttribute('aria-valuetext',money(budget));
 document.getElementById('cost').value=money(budget);
-document.getElementById('gain').value='+'+money(budget*factor);
-document.getElementById('math-note').textContent='L’esempio moltiplica il budget per '+factor+'. Non è una stima immobiliare né un rendimento garantito. Il valore reale dipende da zona, condizioni della casa e mercato.';
+document.getElementById('gain').value='+'+money(budget*3);
 document.getElementById('quote-budget').href='https://wa.me/393534047359?text='+encodeURIComponent('Buongiorno Corsini Construction, vorrei rinnovare il bagno con un budget indicativo di '+money(budget)+'. Possiamo valutare insieme quali lavori fare?');
 }
 document.getElementById('simulatore').addEventListener('input',updateValue);
