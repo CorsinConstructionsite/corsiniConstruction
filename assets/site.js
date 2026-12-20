@@ -1,4 +1,4 @@
-const PHONE='393534047359', EMAIL='corsiniconstruction.info@gmail.com';
+const PHONE='393534047359', EMAIL='info@corsiniconstruction.it';
 const toggle=document.querySelector('.menu-toggle'), nav=document.querySelector('.nav');
 if(toggle){toggle.addEventListener('click',()=>{let open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);toggle.textContent=open?'Chiudi':'Menu';}); document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='Menu';}})}
 const form=document.querySelector('#request-form'), choice=document.querySelector('#service'), note=document.querySelector('#selection'), cards=[...document.querySelectorAll('.select-card')];
