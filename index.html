@@ -49,8 +49,11 @@ slider.style.setProperty('--pos',((budget-3000)/17000*100)+'%');
 slider.setAttribute('aria-valuetext',money(budget));
 document.getElementById('cost').value=money(budget);
 document.getElementById('gain').value='+'+money(budget*3);
-document.getElementById('quote-budget').href='https://wa.me/393534047359?text='+encodeURIComponent('Buongiorno Corsini Construction, vorrei rinnovare il bagno con un budget indicativo di '+money(budget)+'. Possiamo valutare insieme quali lavori fare?');
+document.getElementById('quote-budget').dataset.destination='https://wa.me/393534047359?text='+encodeURIComponent('Buongiorno Corsini Construction, vorrei rinnovare il bagno con un budget indicativo di '+money(budget)+'. Possiamo valutare insieme quali lavori fare?');
 }
+document.getElementById('quote-budget').addEventListener('click',function(e){
+  if(this.dataset.destination){e.preventDefault();location.href=this.dataset.destination;}
+});
 document.getElementById('simulatore').addEventListener('input',updateValue);
 window.addEventListener('pageshow',updateValue);updateValue();
 })();
